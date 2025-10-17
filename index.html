@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简易产品需求梳理助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>简易产品需求梳理助手</h1>
+        <p class="subtitle">将零散表述统一为规范需求结构（前端单页，无后端）</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>提示词配置</h2>
+            <div class="field-group">
+                <label for="systemPrompt">System Prompt（系统提示词）</label>
+                <textarea id="systemPrompt" rows="8"></textarea>
+            </div>
+            <div class="field-group">
+                <label for="userPrompt">User Prompt（用户提示）</label>
+                <textarea id="userPrompt" rows="10"></textarea>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>模型配置</h2>
+            <div class="grid-3">
+                <div class="field-group">
+                    <label for="apiBase">API Base（OpenAI 兼容）</label>
+                    <input id="apiBase" type="text" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1" />
+                </div>
+                <div class="field-group">
+                    <label for="model">Model</label>
+                    <input id="model" type="text" placeholder="qwen-plus" />
+                </div>
+                <div class="field-group">
+                    <label for="apiKey">API Key</label>
+                    <input id="apiKey" type="password" placeholder="sk-..." />
+                    <div style="margin-top:6px; color: var(--muted); font-size:12px; display:flex; align-items:center; gap:8px;">
+                        <input id="rememberKey" type="checkbox" />
+                        <label for="rememberKey" style="margin:0; cursor:pointer;">记住密钥（仅存本机浏览器 localStorage）</label>
+                    </div>
+                </div>
+            </div>
+            <p class="help-text">提示：浏览器直连第三方 API 可能被 CORS 拦截。若被拦截，可在本地或网关配置反向代理并将 API Base 指向你的代理地址。</p>
+            <div class="actions">
+                <button id="btnCallLLM" class="primary">调用模型生成</button>
+                <button id="btnLocalFormat">本地快速格式化（离线）</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>输出（Markdown 实时渲染）</h2>
+            <div class="field-group">
+                <div id="outputRender" class="markdown-body"></div>
+                <textarea id="outputRaw" rows="10" spellcheck="false" class="hidden"></textarea>
+            </div>
+            <div class="actions">
+                <button id="btnToggleEdit">编辑</button>
+                <button id="btnCopyRaw">复制原文</button>
+                <button id="btnCopyMd">复制Markdown</button>
+                <button id="btnDownloadMd">下载 .md</button>
+                <span id="status" class="status"></span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <span>前端单页实现 · 支持通义千问 OpenAI 兼容接口</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
