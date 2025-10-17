@@ -16,8 +16,8 @@
 
 1. **下载项目**
    ```bash
-   git clone https://github.com/你的用户名/简易产品需求梳理助手.git
-   cd 简易产品需求梳理助手
+   git clone https://github.com/KateLiao/PrdAssistant.git
+   cd PrdAssistant
    ```
 
 2. **直接使用**
@@ -92,14 +92,6 @@ python3 -m http.server 8000
 - 修改 `app.js` 中的 `DEFAULT_SYSTEM_PROMPT` 调整系统提示词
 - 修改 `styles.css` 自定义界面样式
 - 修改 `index.html` 调整页面布局
-
-## 许可证
-
-MIT License - 详见 [LICENSE](LICENSE) 文件
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
 
 ## 更新日志
 
